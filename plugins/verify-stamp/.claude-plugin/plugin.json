@@ -1,0 +1,7 @@
+{
+  "name": "verify-stamp",
+  "version": "0.1.0",
+  "description": "Record named check results and detect when Git worktree changes make them stale.",
+  "author": {"name": "TraceForge Lab"},
+  "license": "MIT"
+}

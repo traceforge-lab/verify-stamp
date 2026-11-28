@@ -1,0 +1,6 @@
+{
+  "name": "traceforge-verify-stamp",
+  "owner": {"name": "TraceForge Lab"},
+  "description": "Check which project verification results still apply to the current Git worktree.",
+  "plugins": [{"name": "verify-stamp", "source": "./plugins/verify-stamp"}]
+}
