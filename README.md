@@ -2,6 +2,33 @@
 
 See which checks still apply to the code in your Git worktree. VerifyStamp records the actual exit code of each check and marks earlier results stale when project files change. The Claude Code plugin includes commands to inspect the results and to run a named check.
 
+## At a glance
+
+| Problem | Approach | Result |
+|---|---|---|
+| Old test results mistaken for current evidence | Fingerprint the worktree and record exit codes | Explicit freshness status |
+
+```mermaid
+flowchart LR
+ A[Run named check] --> B[Record result and fingerprint]
+ B --> C{Worktree changed?}
+ C -->|Yes| D[Stale]
+ C -->|No| E[Recorded status]
+```
+
+## Example impact
+
+**Illustrative scenario:** two checks passed before a tracked source edit. Neither old result establishes that the edited code passes. A static status list might retain both; VerifyStamp's documented fingerprint policy marks both stale.
+
+```text
+Old passes presented as current (lower is better)
+Without freshness check   ██  2
+With VerifyStamp              0
+```
+
+This is a policy illustration, not a measured benchmark. Fresh manual test runs are also valid; the plugin does not guarantee code correctness.
+
+
 ## Install
 
 Requires Git on PATH, Python 3.10 or later, and Claude Code. In Claude Code, add the marketplace and install the plugin.
