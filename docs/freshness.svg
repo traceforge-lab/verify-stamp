@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="262" viewBox="0 0 760 262" role="img" aria-labelledby="t d">
+<title id="t">A result only counts while the code it tested is unchanged</title><desc id="d">unit: Nothing run yet=missing, After running
+both checks=✓ passed, After editing
+app.py=stale, After re-running
+unit=✓ passed; lint: Nothing run yet=missing, After running
+both checks=✗ failed, After editing
+app.py=stale, After re-running
+unit=stale</desc>
+
+<style>
+  .surface { fill: #ffffff; }
+  .ink { fill: #191919; }
+  .ink2 { fill: #666666; }
+  .grid { stroke: #e7e7e7; }
+  .axis { stroke: #c2c2c2; }
+  .s1 { fill: #257de0; stroke: #257de0; }
+  .s2 { fill: #f47230; stroke: #f47230; }
+  .good { fill: #0aac23; }
+  .bad { fill: #dc3c3d; }
+  .warn { fill: #fbb315; }
+  .muted { fill: #c2c2c2; }
+  .cell { fill: #f4f4f4; }
+  .ring { stroke: #ffffff; }
+  .on-fill { fill: #ffffff; }
+  .on-warn { fill: #0b0b0b; }
+  text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  @media (prefers-color-scheme: dark) {
+    .surface { fill: #191919; }
+    .ink { fill: #efefef; }
+    .ink2 { fill: #9c9c9c; }
+    .grid { stroke: #303030; }
+    .axis { stroke: #474747; }
+    .s1 { fill: #338ced; stroke: #338ced; }
+    .s2 { fill: #e76624; stroke: #e76624; }
+    .muted { fill: #474747; }
+    .cell { fill: #262626; }
+    .ring { stroke: #191919; }
+  }
+</style>
+<rect class="surface" width="760" height="262" rx="8"/>
+<text x="24.0" y="34.0" class="ink" font-size="17" text-anchor="start" font-weight="600">A result only counts while the code it tested is unchanged</text>
+<text x="24.0" y="56.0" class="ink2" font-size="13" text-anchor="start" font-weight="400">verify-stamp status after each step, in a throwaway Git repository</text>
+<text x="188.2" y="82.0" class="ink2" font-size="12" text-anchor="middle" font-weight="600">Nothing run yet</text>
+<text x="344.8" y="82.0" class="ink2" font-size="12" text-anchor="middle" font-weight="600">After running</text>
+<text x="344.8" y="97.0" class="ink2" font-size="12" text-anchor="middle" font-weight="600">both checks</text>
+<text x="501.2" y="82.0" class="ink2" font-size="12" text-anchor="middle" font-weight="600">After editing</text>
+<text x="501.2" y="97.0" class="ink2" font-size="12" text-anchor="middle" font-weight="600">app.py</text>
+<text x="657.8" y="82.0" class="ink2" font-size="12" text-anchor="middle" font-weight="600">After re-running</text>
+<text x="657.8" y="97.0" class="ink2" font-size="12" text-anchor="middle" font-weight="600">unit</text>
+<text x="98.0" y="131.0" class="ink" font-size="13" text-anchor="end" font-weight="400">unit</text>
+<rect class="cell" x="111.0" y="109" width="154.5" height="36" rx="4"/>
+<text x="188.2" y="131.0" class="ink" font-size="12" text-anchor="middle" font-weight="600">missing</text>
+<rect class="good" x="267.5" y="109" width="154.5" height="36" rx="4"/>
+<text x="344.8" y="131.0" class="on-fill" font-size="12" text-anchor="middle" font-weight="600">✓ passed</text>
+<rect class="warn" x="424.0" y="109" width="154.5" height="36" rx="4"/>
+<text x="501.2" y="131.0" class="on-warn" font-size="12" text-anchor="middle" font-weight="600">stale</text>
+<rect class="good" x="580.5" y="109" width="154.5" height="36" rx="4"/>
+<text x="657.8" y="131.0" class="on-fill" font-size="12" text-anchor="middle" font-weight="600">✓ passed</text>
+<text x="98.0" y="169.0" class="ink" font-size="13" text-anchor="end" font-weight="400">lint</text>
+<rect class="cell" x="111.0" y="147" width="154.5" height="36" rx="4"/>
+<text x="188.2" y="169.0" class="ink" font-size="12" text-anchor="middle" font-weight="600">missing</text>
+<rect class="bad" x="267.5" y="147" width="154.5" height="36" rx="4"/>
+<text x="344.8" y="169.0" class="on-fill" font-size="12" text-anchor="middle" font-weight="600">✗ failed</text>
+<rect class="warn" x="424.0" y="147" width="154.5" height="36" rx="4"/>
+<text x="501.2" y="169.0" class="on-warn" font-size="12" text-anchor="middle" font-weight="600">stale</text>
+<rect class="warn" x="580.5" y="147" width="154.5" height="36" rx="4"/>
+<text x="657.8" y="169.0" class="on-warn" font-size="12" text-anchor="middle" font-weight="600">stale</text>
+<rect class="good" x="24" y="204" width="12" height="12" rx="2"/>
+<text x="42.0" y="214.0" class="ink2" font-size="12" text-anchor="start" font-weight="400">passed on this code</text>
+<rect class="bad" x="187" y="204" width="12" height="12" rx="2"/>
+<text x="205.0" y="214.0" class="ink2" font-size="12" text-anchor="start" font-weight="400">failed on this code</text>
+<rect class="warn" x="350" y="204" width="12" height="12" rx="2"/>
+<text x="368.0" y="214.0" class="ink2" font-size="12" text-anchor="start" font-weight="400">stale: code changed since</text>
+<rect class="cell" x="555" y="204" width="12" height="12" rx="2"/>
+<text x="573.0" y="214.0" class="ink2" font-size="12" text-anchor="start" font-weight="400">never run</text>
+<text x="24.0" y="248.0" class="ink2" font-size="12" text-anchor="start" font-weight="400">Generated by docs/make_charts.py with the real verify_stamp.py script.</text>
+</svg>
