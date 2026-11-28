@@ -1,4 +1,15 @@
-# VerifyStamp
+<!-- traceforge:header:start -->
+<p align="center"><img src=".github/assets/banner.svg" alt="VerifyStamp: Shows which verification results still apply to the code in your Git worktree, and marks the rest stale." width="100%"></p>
+
+<p align="center">
+  <a href="https://github.com/traceforge-lab/verify-stamp/actions/workflows/ci.yml"><img src="https://github.com/traceforge-lab/verify-stamp/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License: MIT"></a>
+  <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white" alt="Python 3.10+">
+  <a href="#install"><img src="https://img.shields.io/badge/Claude%20Code-plugin-D97757?logo=claude&logoColor=white" alt="Claude Code plugin"></a>
+</p>
+
+<p align="center"><a href="#install">Install</a> · <a href="#set-up-a-project">Set up a project</a> · <a href="#how-freshness-works">How freshness works</a> · <a href="#support">Support</a></p>
+<!-- traceforge:header:end -->
 
 See which checks still apply to the code in your Git worktree. VerifyStamp records the actual exit code of each check and marks earlier results stale when project files change. The Claude Code plugin includes commands to inspect the results and to run a named check.
 
@@ -16,18 +27,11 @@ flowchart LR
  C -->|No| E[Recorded status]
 ```
 
-## Example impact
+## Results on the example
 
-**Illustrative scenario:** two checks passed before a tracked source edit. Neither old result establishes that the edited code passes. A static status list might retain both; VerifyStamp's documented fingerprint policy marks both stale.
+![Status matrix: before any run both checks are missing; after running, unit passed and lint failed; after editing app.py both are stale; after re-running unit it passes again while lint stays stale](docs/freshness.svg)
 
-```text
-Old passes presented as current (lower is better)
-Without freshness check   ██  2
-With VerifyStamp              0
-```
-
-This is a policy illustration, not a measured benchmark. Fresh manual test runs are also valid; the plugin does not guarantee code correctness.
-
+Both results were recorded on the first version of the code. Editing `app.py` makes both stale, and only the check that runs again counts as current. The plugin does not judge whether the code is correct; it tells you which results still describe it.
 
 ## Install
 
@@ -75,9 +79,48 @@ Checks should be repeatable and should write generated files to ignored location
 
 ## Test
 
-```sh
+`python docs/make_charts.py` reruns the example and rebuilds the figure in `docs/`. ```sh
 python -m unittest discover -s tests -v
 claude plugin validate .
 ```
 
-MIT licensed.
+<!-- traceforge:footer:start -->
+
+## Project layout
+
+| Path | Contents |
+| --- | --- |
+| [`.claude-plugin/`](.claude-plugin) | Claude Code marketplace manifest |
+| [`.github/`](.github) | CI workflows, issue and pull request templates |
+| [`docs/`](docs) | Guides, README figures and the script that rebuilds them |
+| [`plugins/verify-stamp/`](plugins/verify-stamp) | Claude Code plugin: manifest, skills, and its README |
+| [`tests/`](tests) | Test suite |
+
+## Support
+
+Questions, bugs and ideas are welcome in English or Portuguese.
+
+- 🐞 [Report a bug or request a feature](https://github.com/traceforge-lab/verify-stamp/issues/new/choose)
+- 🤝 [Contributing guide](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md)
+- 🔒 [Security policy](SECURITY.md). Report vulnerabilities privately; never in a public issue.
+
+## More from TraceForge Lab
+
+| Project | What it does |
+| --- | --- |
+| [**ProofGate**](https://github.com/traceforge-lab/proof-gate) | Stops Claude Code from claiming tests pass or a bug is fixed unless a check ran after the last edit and succeeded. |
+| [**SourceLedger**](https://github.com/traceforge-lab/source-ledger) | Keeps each claim tied to its source file, page and excerpt, and lists the claims to review when a source changes. |
+| [**ThreadRelay**](https://github.com/traceforge-lab/threadrelay) | Recover past project decisions in Claude Code from the conversations you choose, with sources. Local-only. |
+| [**KeyboardRoutes**](https://github.com/traceforge-lab/keyboard-routes) | Replays keyboard-only routes through menus, dialogs and forms, and keeps the focus trail that reproduces each regression. |
+| [**LocaleFrame**](https://github.com/traceforge-lab/locale-frame) | Finds translated text that is clipped or overflows on screen and traces it back to its translation key. |
+
+→ [All TraceForge Lab projects](https://github.com/traceforge-lab)
+
+## License
+
+Released under the [MIT](LICENSE) license.
+
+---
+
+<p align="center"><sub>Maintained by <a href="https://github.com/traceforge-lab">TraceForge Lab</a> · VerifyStamp</sub></p>
+<!-- traceforge:footer:end -->
